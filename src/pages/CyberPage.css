@@ -1,0 +1,114 @@
+.terminal-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    background: rgba(10, 10, 10, 0.95);
+    border: 1px solid var(--text-secondary);
+    border-radius: 8px;
+    font-family: 'Courier New', Courier, monospace;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+    display: flex;
+    flex-direction: column;
+    height: 70vh;
+}
+
+.terminal-header {
+    background: #1a1a1a;
+    padding: 0.8rem;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    border-radius: 8px 8px 0 0;
+}
+
+.terminal-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.red {
+    background: #ff5f56;
+}
+
+.yellow {
+    background: #ffbd2e;
+}
+
+.green {
+    background: #27c93f;
+}
+
+.terminal-title {
+    margin-left: 1rem;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.terminal-body {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex-grow: 1;
+    color: var(--primary-color);
+}
+
+.line {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.line.input {
+    color: var(--text-primary);
+}
+
+.line pre {
+    white-space: pre-wrap;
+    font-family: inherit;
+    margin: 0;
+}
+
+.prompt {
+    color: var(--secondary-color);
+    margin-right: 0.5rem;
+    font-weight: bold;
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+}
+
+.terminal-input {
+    background: transparent;
+    border: none;
+    color: var(--primary-color);
+    font-family: inherit;
+    font-size: 1rem;
+    width: 100%;
+    outline: none;
+    caret-color: var(--primary-color);
+}
+
+.blink {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Scrollbar for terminal */
+.terminal-body::-webkit-scrollbar {
+    width: 10px;
+}
+
+.terminal-body::-webkit-scrollbar-track {
+    background: #000;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+    background: #333;
+    border: 1px solid #444;
+}

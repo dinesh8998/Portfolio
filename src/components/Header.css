@@ -1,0 +1,78 @@
+header {
+    height: 100vh;
+    padding-top: 2rem;
+    overflow: hidden;
+    display: flex;
+    /* Ensure centering if grid fails on container */
+    align-items: center;
+}
+
+.header__container {
+    height: 100%;
+    position: relative;
+}
+
+/* CTA Buttons Override */
+.cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1.2rem;
+}
+
+/* Scroll Down - Hidden for desktop in V2 as we want a cleaner "App" look */
+.scroll__down {
+    display: none;
+}
+
+/* Responsiveness */
+@media screen and (max-width: 1024px) {
+    header {
+        height: auto;
+        padding-top: 7rem;
+        padding-bottom: 5rem;
+    }
+
+    .header__container {
+        grid-template-columns: 1fr !important;
+        text-align: center !important;
+        gap: 4rem;
+    }
+
+    .header__content {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .header__content h1,
+    .header__content h4 {
+        text-align: center !important;
+    }
+
+    .cta {
+        justify-content: center;
+    }
+
+    .header__card {
+        justify-content: center;
+    }
+
+    /* Reset card inner text align for mobile center */
+    .card-details h2,
+    .card-details h4 {
+        text-align: left !important;
+        /* Keep card text left aligned as it's a physical object */
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .header__card .glass-panel {
+        width: 100% !important;
+        height: 450px !important;
+    }
+
+    .card-details h2 {
+        font-size: 1.5rem !important;
+    }
+}

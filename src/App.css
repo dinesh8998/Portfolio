@@ -1,0 +1,6 @@
+/* Clean slate for component specific styles if needed */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,74 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    margin: 1rem 0;
+    position: sticky;
+    top: 1rem;
+    z-index: 100;
+}
+
+.brand-prefix {
+    color: var(--primary-color);
+    margin-right: 0.2rem;
+}
+
+.navbar-brand a {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.navbar-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    position: relative;
+    padding: 0.5rem;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--primary-color);
+}
+
+.nav-link::before {
+    content: '>';
+    position: absolute;
+    left: -10px;
+    opacity: 0;
+    color: var(--primary-color);
+    transition: opacity 0.2s ease;
+}
+
+.nav-link:hover::before {
+    opacity: 1;
+}
+
+.alert-link {
+    border: 1px solid var(--primary-color);
+    padding: 0.5rem 1rem;
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.alert-link:hover {
+    background: var(--primary-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+.alert-link:hover::before {
+    display: none;
+}
