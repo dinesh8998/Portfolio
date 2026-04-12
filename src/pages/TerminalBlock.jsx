@@ -77,9 +77,9 @@ const TerminalBlock = ({ lines = [] }) => {
                 background: 'rgba(5, 5, 5, 0.4)'
             }}>
                 {displayedLines.map((line, index) => (
-                    <div key={index} style={{ marginBottom: '0.5rem', minHeight: '1.8em', display: 'flex' }}>
+                    <div key={index} style={{ marginBottom: '0.5rem', minHeight: '1.8em', display: 'flex', wordBreak: 'break-word', flexWrap: 'wrap' }}>
                         <span style={{ color: 'var(--primary-color)', marginRight: '1rem', fontWeight: 'bold' }}>&gt;</span>
-                        <span style={{ color: index === 0 || index === lines.length - 1 ? 'var(--primary-color)' : 'var(--text-primary)' }}>{line}</span>
+                        <span style={{ color: index === 0 || index === lines.length - 1 ? 'var(--primary-color)' : 'var(--text-primary)', flex: 1 }}>{line}</span>
                         {/* Only show cursor on the active line */}
                         {index === activeLine && (
                             <span style={{

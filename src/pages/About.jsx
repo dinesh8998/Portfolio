@@ -19,12 +19,7 @@ const About = () => {
             <h5 className="mono-heading" style={{ color: 'var(--primary-color)', textAlign: 'center' }}>// INFRASTRUCTURE_MAPPING</h5>
             <h2 className="text-light" style={{ color: 'var(--white)', textAlign: 'center', marginBottom: '4rem' }}>Technical Capabilities</h2>
 
-            <div className="container about__container" style={{
-                display: 'grid',
-                gridTemplateColumns: '35% 60%',
-                gap: '5%',
-                marginTop: '3rem'
-            }}>
+            <div className="container about__container">
 
                 {/* Left: Bio / Terminal Text */}
                 <div className="about__me">
@@ -49,11 +44,7 @@ const About = () => {
 
                 {/* Right: Wireframe Service Content */}
                 <div className="about__content">
-                    <div className="about__cards" style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(2, 1fr)',
-                        gap: '1.5rem'
-                    }}>
+                    <div className="about__cards">
                         {[
                             { icon: <FaServer />, title: "SIEM & SOC AI", desc: "Agentic AI, LLM Integrations & automated alert triage." },
                             { icon: <FaBug />, title: "Detection Eng.", desc: "Custom correlation rules & MITRE ATT&CK mapping." },

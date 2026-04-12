@@ -9,11 +9,7 @@ const Header = () => {
     return (
         <header id='home'>
             <div className="container header__container" style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                alignItems: 'center',
-                height: '100%',
-                textAlign: 'left' // Override global centering for this section
+                height: '100%'
             }}>
 
                 {/* Left Side: Text Content */}
@@ -59,7 +55,8 @@ const Header = () => {
                         }}
                         className="glass-panel"
                         style={{
-                            width: '380px',
+                            width: '100%',
+                            maxWidth: '380px',
                             height: '500px',
                             position: 'relative',
                             background: 'rgba(255, 255, 255, 0.03)',

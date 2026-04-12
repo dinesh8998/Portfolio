@@ -1,7 +1,7 @@
 header {
-    height: 100vh;
+    min-height: 100vh;
     padding-top: 2rem;
-    overflow: hidden;
+    overflow-x: hidden;
     display: flex;
     /* Ensure centering if grid fails on container */
     align-items: center;
@@ -10,6 +10,10 @@ header {
 .header__container {
     height: 100%;
     position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    text-align: left;
 }
 
 /* CTA Buttons Override */

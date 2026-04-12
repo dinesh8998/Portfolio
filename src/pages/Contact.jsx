@@ -17,12 +17,7 @@ const Contact = () => {
             padding: '5rem 0',
             color: 'var(--theme-black)'
         }}>
-            <div className="container contact__container" style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                gap: '4rem',
-                alignItems: 'center'
-            }}>
+            <div className="container contact__container">
                 {/* Left: Bold Call to Action */}
                 <div className="contact__visuals">
                     <h5 style={{

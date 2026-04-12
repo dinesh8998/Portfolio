@@ -133,6 +133,12 @@ a:hover {
   padding: 0 2rem;
 }
 
+@media screen and (max-width: 600px) {
+    .container {
+        padding: 0 1rem;
+    }
+}
+
 /* Button Upgrades */
 .cyber-btn {
   background: transparent;
