@@ -49,6 +49,7 @@ const Projects = () => {
                 {/* Tabs */}
                 <div className="portfolio__tabs" style={{
                     display: 'flex',
+                    flexWrap: 'wrap',
                     justifyContent: 'center',
                     gap: '1rem',
                     marginBottom: '3rem'
@@ -90,7 +91,7 @@ const Projects = () => {
                                 gap: '1rem'
                             }}
                         >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', flex: 1, minWidth: '300px' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flex: 1, minWidth: '100%' }}>
                                 {/* Status Indicator */}
                                 <div style={{
                                     width: '12px',
@@ -100,8 +101,8 @@ const Projects = () => {
                                     boxShadow: `0 0 10px ${project.status === 'Online' || project.status === 'Active' ? 'var(--primary-color)' : 'var(--secondary-color)'}`
                                 }}></div>
 
-                                <div>
-                                    <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--white)' }}>{project.title}</h3>
+                                <div style={{ flex: 1 }}>
+                                    <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--white)', wordBreak: 'break-word', lineHeight: '1.4' }}>{project.title}</h3>
                                     <small style={{ color: 'var(--text-secondary)' }}>{project.category} // {project.status}</small>
                                 </div>
                             </div>
