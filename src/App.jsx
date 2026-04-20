@@ -1,4 +1,5 @@
 import React from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
 import FloatingNav from './components/FloatingNav';
 import About from './pages/About';
@@ -27,6 +28,7 @@ function App() {
       <Contact />
 
       {/* <Footer /> */}
+      <Analytics />
     </>
   );
 }
