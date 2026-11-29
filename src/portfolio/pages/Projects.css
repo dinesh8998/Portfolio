@@ -1,0 +1,134 @@
+.portfolio__container {
+    width: 100%;
+}
+
+.portfolio__tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+}
+
+.portfolio__tab {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.6rem 1.3rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.portfolio__tab:hover {
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+}
+
+.portfolio__tab.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #06070a;
+}
+
+.portfolio__empty {
+    text-align: center;
+    color: var(--text-tertiary);
+    padding: 2rem 0;
+}
+
+.portfolio__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.portfolio__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.portfolio__row:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-elevated);
+}
+
+.portfolio__row-main {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex: 1;
+    min-width: 260px;
+}
+
+.portfolio__row-main h3 {
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.2rem;
+}
+
+.portfolio__row-main small {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.status-dot.is-live {
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+}
+
+.status-dot.is-muted {
+    background: var(--text-tertiary);
+}
+
+.portfolio__tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.portfolio__tag {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+}
+
+.portfolio__details {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-left: auto;
+}
+
+@media screen and (max-width: 600px) {
+    .portfolio__row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .portfolio__details {
+        margin-left: 0;
+    }
+}
