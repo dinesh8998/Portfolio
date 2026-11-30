@@ -155,7 +155,7 @@ export default function Home() {
         <div className="fr-contact__grid fr-body">
           <div>
             <p className="fr-contact__desc">Available for security assessments, consulting and full-time roles. I usually reply within one business day.</p>
-            <a href="mailto:tonydinesh.3000@gmail.com" className="fr-mono fr-contact__mail">tonydinesh.3000@gmail.com</a>
+            <a href="mailto:dineshkumar1405.v@gmail.com" className="fr-mono fr-contact__mail">dineshkumar1405.v@gmail.com</a>
           </div>
           <form className="fr-form" onSubmit={sendEmail}>
             <label><span>Name</span><input name="name" required placeholder="Your name" /></label>
