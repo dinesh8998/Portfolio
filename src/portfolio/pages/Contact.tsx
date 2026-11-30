@@ -27,9 +27,9 @@ const Contact = () => {
                         Reach out and I'll get back to you within a day.
                     </p>
 
-                    <a href="mailto:tonydinesh.3000@gmail.com" className="contact__email">
+                    <a href="mailto:dineshkumar1405.v@gmail.com" className="contact__email">
                         <MdOutlineEmail size={20} />
-                        tonydinesh.3000@gmail.com
+                        dineshkumar1405.v@gmail.com
                     </a>
                 </div>
 
