@@ -9,13 +9,38 @@ import { useProjects } from '../hooks/useProjects';
 import { useSkills } from '../hooks/useSkills';
 
 const CAPABILITIES = [
-  { title: 'Penetration Testing', desc: 'Black-box & white-box assessments' },
-  { title: 'Network Defense', desc: 'Log analysis & intrusion detection' },
-  { title: 'Secure Code Review', desc: 'Automated & manual SAST/DAST' },
-  { title: 'System Hardening', desc: 'Infrastructure best-practices' },
+  { title: 'Incident Response & DFIR', desc: 'Triage, containment, root cause analysis and forensic timelines' },
+  { title: 'Detection & Threat Hunting', desc: 'MITRE ATT&CK-mapped rules, correlation and proactive hunts' },
+  { title: 'AI-driven SOC Automation', desc: 'Agentic AI, RAG and LLM workflows for alert triage' },
+  { title: 'SIEM, EDR & Network Security', desc: 'Wazuh, FortiSIEM, CrowdStrike Falcon, FortiGate' },
 ];
 
-const TOOLS = ['Python', 'Nmap', 'Burp Suite', 'Metasploit', 'Wireshark', 'Docker', 'AWS', 'Linux', 'PostgreSQL', 'Git', 'Kubernetes'];
+const TOOLS = ['Wazuh', 'FortiSIEM', 'CrowdStrike Falcon', 'FortiGate', 'MITRE ATT&CK', 'Python', 'Bash', 'SQL', 'Nessus', 'Nmap', 'Metasploit', 'Burp Suite', 'Wireshark', 'Ghidra', 'Linux'];
+
+const EXPERIENCE = [
+  {
+    role: 'Senior AI SOC Analyst', org: 'Trench Security · Bengaluru', when: 'Sep 2025 — Present',
+    points: [
+      'Contributed to a multi-model Agentic AI system of specialised LLM agents for alert triage, threat classification and enrichment, absorbing repetitive L1 work.',
+      'Co-developed RAG pipelines over an internal threat-intel knowledge base so analysts can query historical IOCs, TTPs and incidents in natural language.',
+      'Built end-to-end SOC automation: alert ingestion, enrichment, scoring, AI-based prioritisation and analyst notification.',
+      'Authored detection rules for ransomware precursors, credential harvesting, living-off-the-land and privilege escalation, mapped to MITRE ATT&CK.',
+    ],
+  },
+  {
+    role: 'SOC Analyst L1', org: 'Secure Network Solutions · Chennai', when: 'Jun 2024 — Sep 2025',
+    points: [
+      'Delivered 24/7 SOC monitoring for 3+ enterprise clients on Wazuh and FortiSIEM.',
+      'Engineered and validated 15+ custom detection use cases and correlation rules in FortiSIEM.',
+      'Ran full-lifecycle incident response on phishing, brute-force and malware events, with forensic timelines and containment reports.',
+      'Administered CrowdStrike Falcon and FortiGate (SD-WAN, IPsec, SSL VPN, HA); hunted threats with Falcon Event Search and Threat Graph.',
+    ],
+  },
+  {
+    role: 'Ethical Hacking Intern', org: 'Kaashiv Infotech · Chennai', when: 'Jan 2023 — Mar 2023',
+    points: ['Supported vulnerability assessments and penetration tests with Nmap, Metasploit and Burp Suite.'],
+  },
+];
 
 const rise = {
   initial: { opacity: 0, y: 18 },
@@ -68,7 +93,7 @@ export default function Home() {
             <p className="fr-mono fr-eyebrow"><i /> Available for engagements</p>
             <h1 className="fr-hero__title">Dinesh Kumar <span>— Cybersecurity Analyst &amp; Consultant.</span></h1>
             <p className="fr-hero__desc">
-              I assess applications and infrastructure for security weaknesses, and build the software and controls that keep them protected.
+              SOC analyst with 2+ years in incident response, threat detection and hunting across multi-client enterprise environments — now building AI-driven security automation.
             </p>
             <div className="fr-hero__cta">
               <a href="#contact" className="fr-btn fr-btn--primary">Get in touch</a>
@@ -78,10 +103,10 @@ export default function Home() {
           <div className="fr-hero__panel">
             <p className="fr-mono fr-hero__panel-label">Profile</p>
             <dl className="fr-facts">
-              <div><dt className="fr-mono">Focus</dt><dd>Offensive security</dd></div>
-              <div><dt className="fr-mono">Also</dt><dd>Secure development</dd></div>
-              <div><dt className="fr-mono">Approach</dt><dd>Red &amp; blue team</dd></div>
-              <div><dt className="fr-mono">Status</dt><dd>Open to roles</dd></div>
+              <div><dt className="fr-mono">Role</dt><dd>Senior AI SOC Analyst</dd></div>
+              <div><dt className="fr-mono">Focus</dt><dd>Incident response</dd></div>
+              <div><dt className="fr-mono">Also</dt><dd>AI security automation</dd></div>
+              <div><dt className="fr-mono">Experience</dt><dd>2+ years</dd></div>
             </dl>
           </div>
         </div>
@@ -90,7 +115,7 @@ export default function Home() {
       <section id="about" className="fr-section"><div className="wrap">
         <SectionHead n="01 / About" title="What I do" />
         <div className="fr-body">
-          <p className="fr-about__lede">I work across the security lifecycle: testing systems the way an attacker would, monitoring for intrusions, reviewing code before it ships, and hardening the infrastructure underneath.</p>
+          <p className="fr-about__lede">I work on the defensive side of security: detecting and investigating attacks, responding to incidents end to end, and using agentic AI and automation to make SOC teams faster and more accurate.</p>
           <ul className="fr-caps">
             {CAPABILITIES.map((c, i) => (
               <motion.li key={c.title} {...rise} transition={{ ...rise.transition, delay: i * 0.05 }}>
@@ -119,8 +144,26 @@ export default function Home() {
         </div></section>
       )}
 
+      <section id="experience" className="fr-section"><div className="wrap">
+        <SectionHead n="03 / Experience" title="Experience" />
+        <ol className="fr-exp fr-body">
+          {EXPERIENCE.map((x, i) => (
+            <motion.li key={x.role} {...rise} transition={{ ...rise.transition, delay: i * 0.05 }}>
+              <div className="fr-exp__meta">
+                <span className="fr-mono">{x.when}</span>
+              </div>
+              <div>
+                <h3>{x.role}</h3>
+                <p className="fr-exp__org">{x.org}</p>
+                <ul>{x.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+              </div>
+            </motion.li>
+          ))}
+        </ol>
+      </div></section>
+
       <section id="work" className="fr-section"><div className="wrap">
-        <SectionHead n="03 / Work" title="Selected projects" note={pLoading ? 'Loading…' : null} />
+        <SectionHead n="04 / Work" title="Selected projects" note={pLoading ? 'Loading…' : null} />
         <div className="fr-body">
           <div className="fr-cases">
             {projects.map((p, i) => (
@@ -140,7 +183,7 @@ export default function Home() {
       </div></section>
 
       <section id="resume" className="fr-section"><div className="wrap">
-        <SectionHead n="04 / Résumé" title="Résumé" note="SOC Analyst · Incident Response · Threat Detection & Hunting · Security Automation" />
+        <SectionHead n="05 / Résumé" title="Résumé" note="SOC Analyst · Incident Response · Threat Detection & Hunting · Security Automation" />
         <div className="fr-body fr-resume">
           <p>2+ years in security operations, incident response, threat hunting and digital forensics across multi-client enterprise environments.</p>
           <div className="fr-resume__actions">
@@ -151,7 +194,7 @@ export default function Home() {
       </div></section>
 
       <section id="contact" className="fr-section fr-contact"><div className="wrap">
-        <SectionHead n="05 / Contact" title="Get in touch" />
+        <SectionHead n="06 / Contact" title="Get in touch" />
         <div className="fr-contact__grid fr-body">
           <div>
             <p className="fr-contact__desc">Available for security assessments, consulting and full-time roles. I usually reply within one business day.</p>
