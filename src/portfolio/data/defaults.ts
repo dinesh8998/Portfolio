@@ -46,19 +46,17 @@ export const DEFAULT_SKILLS = [
     { id: 'default-skill-6', name: 'Incident Response', proficiency: 78 },
 ];
 
+import ceh from '../../assets/certs/ceh.pdf.asset.json';
+import forti from '../../assets/certs/fortisiem.jpeg.asset.json';
+import wifi from '../../assets/certs/wifi.jpeg.asset.json';
+import api from '../../assets/certs/api.jpeg.asset.json';
+import ccna from '../../assets/certs/ccna.jpeg.asset.json';
+
 export const DEFAULT_CERTIFICATES = [
-    {
-        id: 'default-cert-1',
-        name: 'Sample Certificate — edit me',
-        issuer: 'Issuing Organization',
-        issued_date: '2026',
-        credential_url: null,
-    },
-    {
-        id: 'default-cert-2',
-        name: 'Sample Certificate — edit me',
-        issuer: 'Issuing Organization',
-        issued_date: '2026',
-        credential_url: null,
-    },
+    { id: 'ceh', name: 'Certified Ethical Hacker (CEH)', issuer: 'EC-Council · ECC8467013925', issued_date: 'Jan 2024', credential_url: ceh.url },
+    { id: 'ccna', name: 'Cisco Certified Network Associate (course)', issuer: 'Suren Network', issued_date: 'Aug 2025', credential_url: ccna.url },
+    { id: 'api', name: 'Introduction to API Pentesting & Bug Bounty 101', issuer: 'CappricioSec University', issued_date: 'Jul 2025', credential_url: api.url },
+    { id: 'wifi', name: 'Certified WiFi Pentesting 101', issuer: 'CappricioSec University', issued_date: 'Jul 2025', credential_url: wifi.url },
+    { id: 'forti', name: 'FCP — FortiSIEM 7.2 Analyst', issuer: 'Fortinet Training Institute', issued_date: 'Mar 2025', credential_url: forti.url },
+    { id: 'lahtp', name: 'Learn the Art of Hacking Through Programming (LAHTP)', issuer: 'Selfmade Ninja Academy', issued_date: 'Completed', credential_url: null },
 ];
