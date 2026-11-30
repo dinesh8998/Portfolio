@@ -53,5 +53,5 @@ export const DEFAULT_CERTIFICATES = [
     { id: 'api', name: 'Introduction to API Pentesting & Bug Bounty 101', issuer: 'CappricioSec University', issued_date: 'Jul 2025', credential_url: '/certs/api-pentesting-101.jpeg' },
     { id: 'wifi', name: 'Certified WiFi Pentesting 101', issuer: 'CappricioSec University', issued_date: 'Jul 2025', credential_url: '/certs/wifi-pentesting-101.jpeg' },
     { id: 'forti', name: 'FCP — FortiSIEM 7.2 Analyst', issuer: 'Fortinet Training Institute', issued_date: 'Mar 2025', credential_url: '/certs/fortisiem-analyst.jpeg' },
-    { id: 'lahtp', name: 'Learn the Art of Hacking Through Programming (LAHTP)', issuer: 'Selfmade Ninja Academy', issued_date: 'Completed · course page', credential_url: 'https://selfmade.ninja/course?p=LAHTP+-+LEGACY' },
+    { id: 'lahtp', name: 'Learn the Art of Hacking Through Programming (LAHTP)', issuer: 'Selfmade Ninja Academy', issued_date: 'Completed · course page', credential_url: 'https://selfmade.ninja/course/SNA-PRG-00006/LAHTP+-+LEGACY' },
 ];
