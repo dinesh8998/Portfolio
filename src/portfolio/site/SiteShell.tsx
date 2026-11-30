@@ -8,7 +8,8 @@ const NAV = [
   { n: '01', label: 'About', hash: 'about' },
   { n: '02', label: 'Skills', hash: 'skills' },
   { n: '03', label: 'Work', hash: 'work' },
-  { n: '04', label: 'Contact', hash: 'contact' },
+  { n: '04', label: 'Résumé', hash: 'resume' },
+  { n: '05', label: 'Contact', hash: 'contact' },
 ];
 
 export default function SiteShell({ children }) {

@@ -236,3 +236,7 @@ a.fr-cert:hover .fr-cert__name { color: var(--accent); }
   .fx-dot, .fx-ring, .fx-glow { display: none !important; }
 }
 .fr .fr-form__note { font-size: 0.8rem; color: var(--accent, #4fd1a5); margin: 0.5rem 0 0; }
+
+/* Résumé section */
+.fr-resume p { max-width: 42rem; color: var(--text-2); margin: 0 0 1.5rem; }
+.fr-resume__actions { display: flex; flex-wrap: wrap; gap: .75rem; }

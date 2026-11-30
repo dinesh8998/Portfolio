@@ -5,7 +5,7 @@ import { supabase, isSupabaseConfigured } from '../lib/supabaseClient';
 const RESUME_PATH = 'resume.pdf';
 
 export const useResumeUrl = () => {
-    const [url, setUrl] = useState(null);
+    const [url, setUrl] = useState('/resume.pdf');
     const [loading, setLoading] = useState(isSupabaseConfigured);
 
     const refetch = useCallback(async () => {
@@ -22,7 +22,7 @@ export const useResumeUrl = () => {
             const { data: pub } = supabase.storage.from('resume').getPublicUrl(RESUME_PATH);
             setUrl(`${pub.publicUrl}?t=${Date.now()}`);
         } else {
-            setUrl(null);
+            setUrl('/resume.pdf');
         }
         setLoading(false);
     }, []);

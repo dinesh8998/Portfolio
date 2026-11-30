@@ -139,8 +139,19 @@ export default function Home() {
         </div>
       </div></section>
 
+      <section id="resume" className="fr-section"><div className="wrap">
+        <SectionHead n="04 / Résumé" title="Résumé" note="SOC Analyst · Incident Response · Threat Detection & Hunting · Security Automation" />
+        <div className="fr-body fr-resume">
+          <p>2+ years in security operations, incident response, threat hunting and digital forensics across multi-client enterprise environments.</p>
+          <div className="fr-resume__actions">
+            <a href="/resume.pdf" target="_blank" rel="noreferrer" className="fr-btn fr-btn--primary">View résumé</a>
+            <a href="/resume.pdf" download="DineshKumar_Resume.pdf" className="fr-btn fr-btn--ghost">Download PDF ↓</a>
+          </div>
+        </div>
+      </div></section>
+
       <section id="contact" className="fr-section fr-contact"><div className="wrap">
-        <SectionHead n="04 / Contact" title="Get in touch" />
+        <SectionHead n="05 / Contact" title="Get in touch" />
         <div className="fr-contact__grid fr-body">
           <div>
             <p className="fr-contact__desc">Available for security assessments, consulting and full-time roles. I usually reply within one business day.</p>
