@@ -253,39 +253,65 @@ a.fr-cert:hover .fr-cert__name { color: var(--accent); }
 .fr-exp ul li::marker { color: var(--accent); }
 @media (min-width: 900px) { .fr-exp > li { grid-template-columns: 13rem 1fr; gap: 2rem; } }
 
-/* Network traffic visualization. */
-:root { --network-threat: #fa8b85; --network-signal: #8ebbe8; }
+/* Network defence visualization. */
+:root { --network-threat: #fa8b85; --network-signal: #8ebbe8; --network-scan: #e3b76b; }
 .nm-section { padding-top: 2.5rem; }
 .nm-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .fr .nm-eyebrow { color: var(--mute); font-size: .7rem; letter-spacing: 0; margin-bottom: .5rem; }
 .nm-heading h2 { font-size: 1.65rem; font-weight: 500; letter-spacing: 0; }
 .fr .nm-control { flex: none; color: var(--text-2); border: 1px solid var(--line-2); background: var(--bg); }
 .fr .nm-control:hover { color: var(--accent); background: var(--bg-2); }
-.nm-map { margin-top: 1.5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.nm-topology { display: block; width: 100%; height: auto; max-height: 330px; }
+.nm-map {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--line) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 35%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.nm-topology { display: block; width: 100%; height: auto; max-height: 470px; }
 .nm-mobile { display: none; }
-.nm-links { stroke: var(--line-2); stroke-width: 1.5; }
+.nm-links { stroke: var(--line-2); stroke-width: 1.35; }
+.nm-links path, .nm-zones path { vector-effect: non-scaling-stroke; }
+.nm-red-links { stroke: var(--network-threat); stroke-dasharray: 3 7; opacity: .42; }
+.nm-scan-links { stroke: var(--network-scan); stroke-dasharray: 4 7; opacity: .4; }
+.nm-telemetry-links { stroke: var(--network-signal); stroke-dasharray: 2 6; opacity: .28; }
+.nm-zones { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 8; }
+.nm-zone-labels { fill: var(--mute); font: 9px var(--f-mono); letter-spacing: .12em; }
 .nm-node rect { fill: var(--bg-2); stroke: var(--line-2); stroke-width: 1; }
 .nm-node svg { color: var(--text-2); }
 .nm-node text { fill: var(--text-2); font: 11px var(--f-mono); letter-spacing: 0; }
-.nm-firewall rect, .nm-protected rect { stroke: color-mix(in srgb, var(--accent) 50%, var(--line)); }
-.nm-firewall svg, .nm-protected svg { color: var(--accent); }
-.nm-detection svg { color: var(--network-signal); }
+.nm-firewall rect, .nm-protected rect, .nm-core rect { stroke: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.nm-firewall svg, .nm-protected svg, .nm-core svg { color: var(--accent); }
+.nm-red-team rect { stroke: color-mix(in srgb, var(--network-threat) 55%, var(--line)); }
+.nm-red-team svg { color: var(--network-threat); }
+.nm-scanner rect { stroke: color-mix(in srgb, var(--network-scan) 55%, var(--line)); }
+.nm-scanner svg { color: var(--network-scan); }
+.nm-soc rect { stroke: color-mix(in srgb, var(--network-signal) 50%, var(--line)); }
+.nm-soc svg { color: var(--network-signal); }
+.nm-scan-ring, .nm-soc-ring { fill: none; stroke-width: 1; }
+.nm-scan-ring { stroke: var(--network-scan); }
+.nm-soc-ring { stroke: var(--network-signal); }
 .nm-packet { fill: var(--accent); }
-.nm-threat { fill: var(--network-threat); }
+.nm-packet-red { fill: var(--network-threat); }
+.nm-packet-scan { fill: var(--network-scan); }
 .nm-signal { fill: var(--network-signal); }
-.nm-block { stroke: var(--network-threat); stroke-width: 2; }
+.nm-block { fill: none; stroke: var(--network-threat); stroke-width: 2; }
 .nm-legend { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; padding-top: 1rem; color: var(--text-2); font-size: .75rem; }
 .nm-legend span { display: inline-flex; align-items: center; gap: .5rem; }
 .nm-legend i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .nm-legend-threat i { background: var(--network-threat); }
+.nm-legend-scan i { background: var(--network-scan); }
 .nm-legend-signal i { background: var(--network-signal); }
 @media (max-width: 600px) {
   .nm-section { padding-top: 1.75rem; }
   .nm-heading h2 { font-size: 1.4rem; }
   .nm-desktop { display: none; }
-  .nm-mobile { display: block; max-height: 380px; }
-  .nm-map { margin-top: 1.25rem; }
+  .nm-mobile { display: block; max-height: 580px; }
+  .nm-mobile .nm-node text { font-size: 10px; }
+  .nm-mobile .nm-zone-labels { font-size: 8px; }
+  .nm-map { margin-top: 1.25rem; background-size: 34px 34px; }
   .nm-legend { gap: .65rem 1rem; font-size: .7rem; }
 }
 
