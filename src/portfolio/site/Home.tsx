@@ -5,6 +5,7 @@ import { submitContact } from '@/lib/contact.functions';
 import { useLocation, Link } from '@tanstack/react-router';
 import { motion } from 'framer-motion';
 import SiteShell from './SiteShell';
+import NetworkMap from './NetworkMap';
 import { useProjects } from '../hooks/useProjects';
 import { useSkills } from '../hooks/useSkills';
 
@@ -111,6 +112,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <NetworkMap />
 
       <section id="about" className="fr-section"><div className="wrap">
         <SectionHead n="01 / About" title="What I do" />
