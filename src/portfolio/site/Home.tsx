@@ -140,7 +140,7 @@ export default function Home() {
               <li key={s.id}>
                 <span className="fr-skills__name">{s.name}</span>
                 <span className="fr-mono fr-skills__val">{s.proficiency}%</span>
-                <span className="fr-bar"><motion.i initial={{ scaleX: 0 }} whileInView={{ scaleX: s.proficiency / 100 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} /></span>
+                <motion.span className="fr-bar" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0 }}><motion.i variants={{ hidden: { scaleX: 0 }, show: { scaleX: s.proficiency / 100 } }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} /></motion.span>
               </li>
             ))}
           </ul>

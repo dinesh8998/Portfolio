@@ -23,15 +23,13 @@ const Skills = () => {
                                 <span className="skill-bar__name">{skill.name}</span>
                                 <span className="skill-bar__value">{skill.proficiency}%</span>
                             </div>
-                            <div className="skill-bar__track">
+                            <motion.div className="skill-bar__track" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0 }}>
                                 <motion.div
                                     className="skill-bar__fill"
-                                    initial={{ width: 0 }}
-                                    whileInView={{ width: `${skill.proficiency}%` }}
-                                    viewport={{ once: true }}
+                                    variants={{ hidden: { width: 0 }, show: { width: `${skill.proficiency}%` } }}
                                     transition={{ duration: 0.9, delay: index * 0.08, ease: 'easeOut' }}
                                 />
-                            </div>
+                            </motion.div>
                         </div>
                     ))
                 )}
