@@ -3,47 +3,23 @@
 // Once the admin panel is connected, real data from the database takes over.
 
 export const DEFAULT_PROJECTS = [
-    {
-        id: 'default-1',
-        title: 'Encrypted C2 Channel',
-        category: 'Red Team',
-        status: 'Online',
-        description: 'Command & control infrastructure using AES-256 encryption over DNS tunneling.',
-        tags: ['Python', 'Cryptography', 'DNS'],
-    },
-    {
-        id: 'default-2',
-        title: 'Auto-Recon Tool',
-        category: 'Red Team',
-        status: 'Active',
-        description: 'Automated reconnaissance framework integrating Nmap, Gobuster, and Nikto.',
-        tags: ['Bash', 'Python', 'Automation'],
-    },
-    {
-        id: 'default-3',
-        title: 'Threat Intel Dashboard',
-        category: 'Blue Team',
-        status: 'Deployed',
-        description: 'Real-time aggregator for CVEs, exploit DBs, and dark web monitoring.',
-        tags: ['React', 'API', 'OSINT'],
-    },
-    {
-        id: 'default-4',
-        title: 'Malware Analysis Lab',
-        category: 'Blue Team',
-        status: 'Isolated',
-        description: 'Isolated sandbox environment for dynamic analysis of suspicious binaries.',
-        tags: ['VirtualBox', 'Cuckoo', 'Python'],
-    },
+    { id: 'p1', title: 'Agentic AI Alert Triage', category: 'Blue Team', status: 'Production', description: 'Multi-model agentic AI system where specialised LLM agents triage, classify and enrich alerts, absorbing repetitive L1 work at scale.', tags: ['Agentic AI', 'LLM', 'SOC Automation'] },
+    { id: 'p2', title: 'RAG Threat Intel Assistant', category: 'Blue Team', status: 'Production', description: 'Retrieval-augmented pipeline over an internal threat-intel knowledge base so analysts can query past IOCs, TTPs and incidents in plain language.', tags: ['RAG', 'Threat Intel', 'MITRE ATT&CK'] },
+    { id: 'p3', title: 'End-to-End SOC Automation Pipeline', category: 'Blue Team', status: 'Deployed', description: 'Alert ingestion, enrichment, scoring and analyst notification with AI-based prioritisation that suppresses false positives and escalates attack chains.', tags: ['SIEM', 'Python', 'Automation'] },
+    { id: 'p4', title: 'Detection Engineering Library', category: 'Blue Team', status: 'Active', description: '15+ custom FortiSIEM use cases plus ATT&CK-mapped rules for ransomware precursors, credential harvesting, LotL and privilege escalation.', tags: ['FortiSIEM', 'Wazuh', 'Detection Rules'] },
+    { id: 'p5', title: 'Falcon Threat Hunting Campaigns', category: 'Blue Team', status: 'Ongoing', description: 'Targeted hunts with CrowdStrike Falcon Event Search and Threat Graph to uncover stealthy intrusions and lateral movement.', tags: ['CrowdStrike', 'EDR', 'Threat Hunting'] },
+    { id: 'p6', title: 'Vulnerability Assessment & Pentesting', category: 'Red Team', status: 'Completed', description: 'Vulnerability assessments and penetration tests with exploitation, countermeasures and responsible disclosure workflows.', tags: ['Nmap', 'Metasploit', 'Burp Suite'] },
 ];
 
 export const DEFAULT_SKILLS = [
-    { id: 'default-skill-1', name: 'Penetration Testing', proficiency: 85 },
-    { id: 'default-skill-2', name: 'Network Defense', proficiency: 80 },
-    { id: 'default-skill-3', name: 'Python', proficiency: 90 },
-    { id: 'default-skill-4', name: 'Secure Code Review', proficiency: 75 },
-    { id: 'default-skill-5', name: 'Cloud Security', proficiency: 70 },
-    { id: 'default-skill-6', name: 'Incident Response', proficiency: 78 },
+    { id: 's1', name: 'Incident Response & DFIR', proficiency: 90 },
+    { id: 's2', name: 'Threat Detection & Hunting', proficiency: 88 },
+    { id: 's3', name: 'SIEM & EDR (Wazuh, FortiSIEM, CrowdStrike)', proficiency: 87 },
+    { id: 's4', name: 'AI & SOC Automation (Agentic AI, RAG, LLM)', proficiency: 82 },
+    { id: 's5', name: 'Threat Intelligence & MITRE ATT&CK', proficiency: 84 },
+    { id: 's6', name: 'Network Security (FortiGate, VPN, SD-WAN)', proficiency: 80 },
+    { id: 's7', name: 'Vulnerability Assessment & Pentesting', proficiency: 76 },
+    { id: 's8', name: 'Python, Bash, SQL & Linux', proficiency: 78 },
 ];
 
 
