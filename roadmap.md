@@ -8,3 +8,5 @@
 - [x] Verify the working production site at https://portfolio-3x4i.vercel.app and add that address to the GitHub repository.
 - [ ] Connect direct Lovable Git sync — blocked on the user connecting Git in Project settings → Git. Lovable must create a new private repository; it cannot attach the existing `Portfolio` repository.
 - [ ] After that repository exists, configure automatic forwarding to `dinesh8998/Portfolio` so Vercel continues deploying the same production site.
+
+- [x] Remove the Claude/MCP integration code from the project; the site does not advertise external assistant access.
