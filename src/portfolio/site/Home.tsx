@@ -183,7 +183,7 @@ export default function Home() {
               </motion.article>
             ))}
           </div>
-          <h3 className="fr-mono fr-certs-home__title">Certifications</h3>
+          <Link to="/certifications" className="fr-certlink">View certifications →</Link>
           <ul className="fr-certlist fr-certs-home">
             {certificates.map((c, i) => (
               <li key={c.id}><div className="fr-cert">
@@ -194,7 +194,6 @@ export default function Home() {
               </div></li>
             ))}
           </ul>
-          <Link to="/certifications" className="fr-certlink">View certifications →</Link>
         </div>
       </div></section>
 
