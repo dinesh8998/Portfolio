@@ -142,6 +142,15 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 .fr-cert__date { color: var(--mute); }
 @media (min-width: 900px) { .fr-cert { grid-template-columns: 1fr 16rem 8rem; align-items: baseline; } .fr-cert__date { text-align: right; } }
 a.fr-cert:hover .fr-cert__name { color: var(--accent); }
+.fr-certificate { padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+.fr-certificate .fr-cert { border-bottom: 0; gap: .6rem; }
+.fr .fr-cert__name { font-size: 1.1rem; font-weight: 600; letter-spacing: 0; line-height: 1.45; }
+.fr-cert__preview { display: block; width: 100%; max-width: 60rem; margin: .5rem auto 0; border: 1px solid var(--line-2); border-radius: 4px; overflow: hidden; }
+.fr-cert__preview img { display: block; width: 100%; height: auto; }
+.fr-cert__preview:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.fr .fr-cert__course { color: var(--text-2); line-height: 1.6; margin-top: .5rem; }
+.fr-cert__course a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 600px) { .fr-certificate { padding-bottom: 1.5rem; } }
 
 /* FOOTER */
 .fr-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding-top: 2rem; padding-bottom: 2rem; color: var(--mute); font-size: .85rem; }
