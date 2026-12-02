@@ -32,3 +32,5 @@ use the editor.
 - Portfolio code imported from GitHub dinesh8998/Portfolio lives in src/portfolio (files marked @ts-nocheck, plain CSS); routes in src/routes just mount its pages. Why: keep the original site 1:1.
 - Public pages (/ and /certifications) use the professional dark design in src/portfolio/site (site.css, mobile-first, no Tailwind); /admin keeps the original components plus glossy.css, loaded only in its route head. Why: the user wanted a unique design, not a template reskin.
 - Contact form submissions are inserted server-side (src/lib/contact.functions.ts, admin client) into public.contact_submissions; no anon policies. Why: visitors must never read submissions.
+- Packet Defender keeps its deterministic rules separate from its React view and stores only a local best score. Why: gameplay is testable and requires no visitor account or backend writes.
+- The certificates page uses declarative SVG network traffic with separate desktop/mobile layouts and browser-native pause controls. Why: animation stays lightweight, respects reduced motion, and does not imply real monitoring.

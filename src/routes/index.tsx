@@ -6,6 +6,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Dinesh Kumar — Cybersecurity Analyst & Consultant" },
       { name: "description", content: "Security assessments, penetration testing and security consulting." },
+      { property: "og:title", content: "Dinesh Kumar — Cybersecurity Analyst & Consultant" },
+      { property: "og:description", content: "Incident response, threat detection and AI-driven security automation." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,

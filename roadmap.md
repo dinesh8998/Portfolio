@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Replace the certificates game with an animated network map and verify desktop, mobile, and pause controls.
+- [x] Add Packet Defender above certificates and verify desktop and mobile gameplay.
+
 - [x] Replace `dinesh8998/Portfolio` main with the complete Lovable project and verify the files.
 - [x] Identify the external hosting: Vercel deploys `Portfolio` main automatically.
 - [x] Verify the working production site at https://portfolio-3x4i.vercel.app and add that address to the GitHub repository.

@@ -2,11 +2,13 @@
 import { motion } from 'framer-motion';
 import SiteShell from './SiteShell';
 import { useCertificates } from '../hooks/useCertificates';
+import NetworkMap from './NetworkMap';
 
 export default function Certs() {
   const { certificates, loading } = useCertificates();
   return (
     <SiteShell>
+      <NetworkMap />
       <section className="fr-section fr-certs"><div className="wrap">
         <div className="fr-head">
           <span className="fr-mono fr-head__n">Credentials</span>
