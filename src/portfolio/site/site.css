@@ -362,3 +362,6 @@ a.fr-cert:hover .fr-cert__name { color: var(--accent); }
   .pd-legend { padding: .85rem .75rem; gap: .65rem; font-size: .7rem; }
   .pd-legend span:last-child { margin-left: 0; }
 }
+
+.fr-certs-home__title { margin: 2.5rem 0 1rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted, #8a9590); }
+.fr-certs-home { margin-bottom: 1.5rem; }

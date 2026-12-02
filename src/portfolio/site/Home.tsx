@@ -8,6 +8,7 @@ import SiteShell from './SiteShell';
 import NetworkMap from './NetworkMap';
 import { useProjects } from '../hooks/useProjects';
 import { useSkills } from '../hooks/useSkills';
+import { useCertificates } from '../hooks/useCertificates';
 
 const CAPABILITIES = [
   { title: 'Incident Response & DFIR', desc: 'Triage, containment, root cause analysis and forensic timelines' },
@@ -66,6 +67,7 @@ export default function Home() {
   const location = useLocation();
   const { projects, loading: pLoading } = useProjects();
   const { skills } = useSkills();
+  const { certificates } = useCertificates();
 
   useEffect(() => {
     if (!location.hash) return;
@@ -181,6 +183,17 @@ export default function Home() {
               </motion.article>
             ))}
           </div>
+          <h3 className="fr-mono fr-certs-home__title">Certifications</h3>
+          <ul className="fr-certlist fr-certs-home">
+            {certificates.map((c, i) => (
+              <li key={c.id}><div className="fr-cert">
+                <span className="fr-mono fr-cert__n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="fr-cert__name">{c.name}</span>
+                <span className="fr-cert__issuer">{c.issuer}</span>
+                <span className="fr-mono fr-cert__date">{c.issued_date}</span>
+              </div></li>
+            ))}
+          </ul>
           <Link to="/certifications" className="fr-certlink">View certifications →</Link>
         </div>
       </div></section>
