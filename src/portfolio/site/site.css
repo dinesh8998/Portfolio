@@ -219,7 +219,7 @@ a.fr-cert:hover .fr-cert__name { color: var(--accent); }
   .fr-hero { padding: 9rem 0 7rem; }
   .fr-hero__title { font-size: 5.25rem; }
   .fr-section { padding: 7.5rem 0; }
-  .fr-caps { grid-template-columns: repeat(4, 1fr); }
+  .fr-caps { grid-template-columns: repeat(3, 1fr); }
   .fr-skills { grid-template-columns: repeat(3, 1fr); }
   .fr-about__lede { max-width: 78ch; font-size: 1.45rem; }
   .fr-tools .fr-tools__label { border-color: transparent; background: transparent; color: var(--mute); padding-left: 0; margin-right: .4rem; }

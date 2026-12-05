@@ -11,13 +11,15 @@ import { useSkills } from '../hooks/useSkills';
 import { useCertificates } from '../hooks/useCertificates';
 
 const CAPABILITIES = [
-  { title: 'Incident Response & DFIR', desc: 'Triage, containment, root cause analysis and forensic timelines' },
-  { title: 'Detection & Threat Hunting', desc: 'MITRE ATT&CK-mapped rules, correlation and proactive hunts' },
-  { title: 'AI-driven SOC Automation', desc: 'Agentic AI, RAG and LLM workflows for alert triage' },
-  { title: 'SIEM, EDR & Network Security', desc: 'Wazuh, FortiSIEM, CrowdStrike Falcon, FortiGate' },
+  { title: 'Incident Response & DFIR', desc: 'Full-lifecycle response to phishing, brute-force and malware incidents, including triage, containment, forensic timelines and root-cause analysis.' },
+  { title: 'Detection Engineering & Threat Hunting', desc: 'Custom FortiSIEM use cases, correlation rules and MITRE ATT&CK-mapped detections, supported by proactive hunts with CrowdStrike Falcon.' },
+  { title: 'AI-driven SOC Automation', desc: 'Agentic AI workflows with specialised LLM agents for alert triage, threat classification, enrichment, prioritisation and analyst notification.' },
+  { title: 'LLM, RAG & Prompt Engineering', desc: 'Optimised prompts and retrieval-augmented pipelines over threat intelligence, historical IOCs, TTPs and incidents for faster, context-rich investigations.' },
+  { title: 'SIEM, EDR & Network Security', desc: '24/7 multi-client monitoring with Wazuh, FortiSIEM and CrowdStrike Falcon, plus FortiGate administration across VPN, SD-WAN and HA.' },
+  { title: 'Adversary Detection & Vulnerability Assessment', desc: 'Translate adversary tactics into actionable detections and assess vulnerabilities through penetration testing with Nmap, Metasploit and Burp Suite.' },
 ];
 
-const TOOLS = ['Wazuh', 'FortiSIEM', 'CrowdStrike Falcon', 'FortiGate', 'MITRE ATT&CK', 'Python', 'Bash', 'SQL', 'Nessus', 'Nmap', 'Metasploit', 'Burp Suite', 'Wireshark', 'Ghidra', 'Linux'];
+const TOOLS = ['Agentic AI', 'LLMs', 'RAG', 'Prompt Engineering', 'Wazuh', 'FortiSIEM', 'CrowdStrike Falcon', 'FortiGate', 'MITRE ATT&CK', 'Python', 'Bash', 'SQL', 'Nessus', 'Nmap', 'Metasploit', 'Burp Suite', 'Wireshark', 'Ghidra', 'Linux'];
 
 const EXPERIENCE = [
   {
@@ -120,7 +122,7 @@ export default function Home() {
       <section id="about" className="fr-section"><div className="wrap">
         <SectionHead n="01 / About" title="What I do" />
         <div className="fr-body">
-          <p className="fr-about__lede">I work on the defensive side of security: detecting and investigating attacks, responding to incidents end to end, and using agentic AI and automation to make SOC teams faster and more accurate.</p>
+          <p className="fr-about__lede">As a Senior AI SOC Analyst at Trench Security, I contribute to AI-driven SOC operations with a focus on detection engineering and security automation. I develop and optimise pipelines for alert ingestion, enrichment and scoring using LLMs, RAG and prompt engineering, while translating adversary tactics into actionable detection rules aligned with MITRE ATT&amp;CK.</p>
           <ul className="fr-caps">
             {CAPABILITIES.map((c, i) => (
               <motion.li key={c.title} {...rise} transition={{ ...rise.transition, delay: i * 0.05 }}>
