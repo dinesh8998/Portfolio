@@ -31,6 +31,10 @@ const Contact = () => {
                         <MdOutlineEmail size={20} />
                         dineshkumar1405.v@gmail.com
                     </a>
+                    <a href="tel:+919176867345" className="contact__email">
+                        <MdOutlineEmail size={20} />
+                        +91 91768 67345
+                    </a>
                 </div>
 
                 <form ref={form} onSubmit={sendEmail} className="contact__form spotlight" onMouseMove={trackSpotlight}>
