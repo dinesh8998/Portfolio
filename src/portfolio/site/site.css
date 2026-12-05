@@ -125,8 +125,10 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 @media (min-width: 900px) { .fr-contact__grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 .fr-contact__desc { color: var(--text-2); line-height: 1.65; max-width: 44ch; }
 .fr-contact__mail { display: inline-block; margin-top: 1.5rem; color: var(--accent); word-break: break-all; }
-.fr-contact__links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+.fr-contact__links { display: flex; flex-direction: column; align-items: flex-start; gap: 1.15rem; }
 .fr-contact__links .fr-contact__mail { margin-top: 0; }
+.fr-contact__item { display: grid; gap: .35rem; }
+.fr-contact__label { color: var(--mute); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
 .fr-form { display: grid; gap: 1rem; }
 .fr-form label { display: grid; gap: .45rem; }
 .fr-form label > span { color: var(--text-2); font-size: .85rem; }

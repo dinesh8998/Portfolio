@@ -216,8 +216,14 @@ export default function Home() {
           <div>
             <p className="fr-contact__desc">Available for security assessments, consulting and full-time roles. I usually reply within one business day.</p>
             <div className="fr-contact__links">
-              <a href="mailto:dineshkumar1405.v@gmail.com" className="fr-mono fr-contact__mail">dineshkumar1405.v@gmail.com</a>
-              <a href="tel:+919176867345" className="fr-mono fr-contact__mail">+91 91768 67345</a>
+              <div className="fr-contact__item">
+                <span className="fr-mono fr-contact__label">Email</span>
+                <a href="mailto:dineshkumar1405.v@gmail.com" className="fr-mono fr-contact__mail">dineshkumar1405.v@gmail.com</a>
+              </div>
+              <div className="fr-contact__item">
+                <span className="fr-mono fr-contact__label">Contact number</span>
+                <a href="tel:+919176867345" className="fr-mono fr-contact__mail">+91 91768 67345</a>
+              </div>
             </div>
           </div>
           <form className="fr-form" onSubmit={sendEmail}>
