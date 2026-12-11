@@ -1,6 +1,9 @@
 // @ts-nocheck
 import { useEffect, useRef, useState } from 'react';
-import { supabase, isSupabaseConfigured } from '../lib/supabaseClient';
+import { supabase } from '@/integrations/supabase/client';
+import { lovable } from '@/integrations/lovable';
+import { isSupabaseConfigured as hasContentStore } from '../lib/supabaseClient';
+import EnquiriesAdmin from './EnquiriesAdmin';
 import { useProjects } from '../hooks/useProjects';
 import { useCertificates } from '../hooks/useCertificates';
 import { useSkills } from '../hooks/useSkills';
@@ -30,9 +33,20 @@ const AdminLogin = ({ onLoggedIn }) => {
         }
     };
 
+    const handleGoogle = async () => {
+        setError('');
+        const result = await lovable.auth.signInWithOAuth('google', { redirect_uri: `${window.location.origin}/admin` });
+        if (result.error) setError('Google sign-in did not complete. Please try again.');
+    };
+
     return (
         <div className="admin-login">
             <h1 className="section-heading">Admin login</h1>
+            <button type="button" className="admin-google" onClick={handleGoogle}>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+                Sign in with Google
+            </button>
+            <p className="admin-login__divider">or use an email and password</p>
             <form className="contact__form admin-login__form" onSubmit={handleSubmit}>
                 <div className="form-field">
                     <label>Email</label>
@@ -407,14 +421,10 @@ const ResumeAdmin = () => {
 const Admin = () => {
     const [session, setSession] = useState(null);
     const [checkingSession, setCheckingSession] = useState(true);
-    const [tab, setTab] = useState('projects');
+    const [tab, setTab] = useState('enquiries');
+    const [isAdmin, setIsAdmin] = useState(null);
 
     useEffect(() => {
-        if (!isSupabaseConfigured) {
-            setCheckingSession(false);
-            return;
-        }
-
         supabase.auth.getSession().then(({ data }) => {
             setSession(data.session);
             setCheckingSession(false);
@@ -427,21 +437,18 @@ const Admin = () => {
         return () => listener.subscription.unsubscribe();
     }, []);
 
-    if (!isSupabaseConfigured) {
-        return (
-            <section className="section admin-page">
-                <div className="container">
-                    <h1 className="section-heading">Admin</h1>
-                    <p className="admin-notice">
-                        Supabase isn't configured yet. Add <code>VITE_SUPABASE_URL</code> and{' '}
-                        <code>VITE_SUPABASE_ANON_KEY</code> to a <code>.env.local</code> file, run{' '}
-                        <code>supabase/schema.sql</code> in your Supabase project, then create a user under
-                        Authentication → Users to log in here.
-                    </p>
-                </div>
-            </section>
-        );
-    }
+    const userId = session?.user?.id;
+    useEffect(() => {
+        if (!userId) {
+            setIsAdmin(null);
+            return;
+        }
+        let active = true;
+        supabase.rpc('has_role', { _user_id: userId, _role: 'admin' }).then(({ data, error }) => {
+            if (active) setIsAdmin(!error && data === true);
+        });
+        return () => { active = false; };
+    }, [userId]);
 
     if (checkingSession) {
         return (
@@ -461,6 +468,32 @@ const Admin = () => {
         );
     }
 
+    if (isAdmin === null) {
+        return (
+            <section className="section admin-page">
+                <div className="container"><p className="portfolio__empty">Loading…</p></div>
+            </section>
+        );
+    }
+
+    if (!isAdmin) {
+        return (
+            <section className="section admin-page">
+                <div className="container">
+                    <h1 className="section-heading">Admin</h1>
+                    <p className="admin-notice">
+                        {session.user?.email || 'This account'} doesn't have access to this page.
+                    </p>
+                    <p className="admin-notice">
+                        <button className="btn-pill btn-pill-secondary" onClick={() => supabase.auth.signOut()}>
+                            Log out
+                        </button>
+                    </p>
+                </div>
+            </section>
+        );
+    }
+
     return (
         <section className="section admin-page">
             <div className="container">
@@ -472,16 +505,22 @@ const Admin = () => {
                 </div>
 
                 <div className="admin-tabs">
-                    <button className={tab === 'projects' ? 'is-active' : ''} onClick={() => setTab('projects')}>Projects</button>
-                    <button className={tab === 'certificates' ? 'is-active' : ''} onClick={() => setTab('certificates')}>Certificates</button>
-                    <button className={tab === 'skills' ? 'is-active' : ''} onClick={() => setTab('skills')}>Skills</button>
-                    <button className={tab === 'resume' ? 'is-active' : ''} onClick={() => setTab('resume')}>Résumé</button>
+                    <button className={tab === 'enquiries' ? 'is-active' : ''} onClick={() => setTab('enquiries')}>Enquiries</button>
+                    {hasContentStore && (
+                        <>
+                            <button className={tab === 'projects' ? 'is-active' : ''} onClick={() => setTab('projects')}>Projects</button>
+                            <button className={tab === 'certificates' ? 'is-active' : ''} onClick={() => setTab('certificates')}>Certificates</button>
+                            <button className={tab === 'skills' ? 'is-active' : ''} onClick={() => setTab('skills')}>Skills</button>
+                            <button className={tab === 'resume' ? 'is-active' : ''} onClick={() => setTab('resume')}>Résumé</button>
+                        </>
+                    )}
                 </div>
 
-                {tab === 'projects' && <ProjectsAdmin />}
-                {tab === 'certificates' && <CertificatesAdmin />}
-                {tab === 'skills' && <SkillsAdmin />}
-                {tab === 'resume' && <ResumeAdmin />}
+                {tab === 'enquiries' && <EnquiriesAdmin />}
+                {hasContentStore && tab === 'projects' && <ProjectsAdmin />}
+                {hasContentStore && tab === 'certificates' && <CertificatesAdmin />}
+                {hasContentStore && tab === 'skills' && <SkillsAdmin />}
+                {hasContentStore && tab === 'resume' && <ResumeAdmin />}
             </div>
         </section>
     );

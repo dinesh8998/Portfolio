@@ -185,3 +185,149 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Enquiries inbox */
+.admin-tabs {
+    flex-wrap: wrap;
+}
+
+.admin-enquiries {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 820px;
+}
+
+.admin-enquiries__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.admin-enquiries__bar p {
+    flex: 1 1 280px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.admin-enquiry {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    text-align: left;
+}
+
+.admin-enquiry__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.admin-enquiry__head strong {
+    display: block;
+    color: var(--text-primary);
+}
+
+.admin-enquiry__head a {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+.admin-enquiry__head small,
+.admin-enquiry__note {
+    color: var(--text-tertiary);
+    font-size: 0.8rem;
+    margin: 0;
+}
+
+.admin-enquiry__message {
+    margin: 0;
+    color: var(--text-primary);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.admin-enquiry__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.admin-enquiry__actions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.admin-google {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    background: #131314;
+    border: 1px solid #8e918f;
+    border-radius: var(--radius-pill);
+    color: #e3e3e3;
+    font: 500 14px/20px 'Google Sans', inherit;
+    cursor: pointer;
+}
+
+.admin-google svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.admin-login__divider {
+    margin: 1.25rem 0 0;
+    text-align: center;
+    color: var(--text-tertiary);
+    font-size: 0.8rem;
+}
+
+.admin-page .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: left;
+}
+
+.admin-page .form-field label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.admin-page .form-field input:not([type="range"]),
+.admin-page .form-field textarea,
+.admin-page .form-field select {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    font: inherit;
+    line-height: 1.6;
+    border-radius: var(--radius-md);
+}
+
+.admin-page .form-field textarea {
+    resize: vertical;
+}
+
+.admin-login__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+}
