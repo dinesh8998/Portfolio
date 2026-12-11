@@ -9,28 +9,35 @@ const facts = [
 const totalCharacters = facts.reduce((total, [, value]) => total + value.length, 0);
 
 export default function ProfileTerminal() {
-  const [characters, setCharacters] = useState(totalCharacters);
+  const [characters, setCharacters] = useState(0);
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let timer: ReturnType<typeof setInterval> | undefined;
+    let frame = 0;
+    let startedAt: number | undefined;
+    let stopped = false;
     const stop = () => {
-      clearInterval(timer);
+      stopped = true;
+      cancelAnimationFrame(frame);
       setCharacters(totalCharacters);
     };
-    if (!preference.matches) {
-      setCharacters(0);
-      let count = 0;
-      timer = setInterval(() => {
-        count += 1;
-        setCharacters(count);
-        if (count >= totalCharacters) clearInterval(timer);
-      }, 38);
-    }
-    preference.addEventListener('change', stop);
+    const type = (now: number) => {
+      if (stopped) return;
+      startedAt ??= now;
+      const count = Math.min(totalCharacters, Math.floor(Math.max(0, now - startedAt - 120) / 30));
+      setCharacters(count);
+      if (count < totalCharacters) frame = requestAnimationFrame(type);
+    };
+    const onPreferenceChange = () => {
+      if (preference.matches) stop();
+    };
+    if (preference.matches) stop();
+    else frame = requestAnimationFrame(type);
+    preference.addEventListener('change', onPreferenceChange);
     return () => {
-      clearInterval(timer);
-      preference.removeEventListener('change', stop);
+      stopped = true;
+      cancelAnimationFrame(frame);
+      preference.removeEventListener('change', onPreferenceChange);
     };
   }, []);
 
@@ -56,7 +63,7 @@ export default function ProfileTerminal() {
                   <span className="fr-terminal__accessible">{value}</span>
                   <span className="fr-terminal__value" aria-hidden="true">
                     <span className="fr-terminal__reserve">{value}</span>
-                    <span>{value.slice(0, visible)}{active && <i className="fr-terminal__cursor" />}</span>
+                    <span className="fr-terminal__typed">{value.slice(0, visible)}{active && <i className="fr-terminal__cursor" />}</span>
                   </span>
                 </dd>
               </div>

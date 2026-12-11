@@ -34,4 +34,4 @@ use the editor.
 - Contact form submissions are inserted server-side (src/lib/contact.functions.ts, admin client) into public.contact_submissions; no anon policies. Why: visitors must never read submissions.
 - Packet Defender keeps its deterministic rules separate from its React view and stores only a local best score. Why: gameplay is testable and requires no visitor account or backend writes.
 - The certificates page uses declarative SVG network traffic with separate desktop/mobile layouts and browser-native pause controls. Why: animation stays lightweight, respects reduced motion, and does not imply real monitoring.
-- Homepage profile facts live in a dedicated terminal view with reserved text space and reduced-motion support. Why: typing must not shift the layout or hide facts from assistive technology.
+- Homepage profile facts use elapsed-time animation frames with reserved text space; reduced motion reveals all facts immediately, including before hydration, and stops active typing without replay. Why: typing must stay steady without layout shifts or hiding facts from assistive technology.
