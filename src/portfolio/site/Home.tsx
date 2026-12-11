@@ -6,6 +6,7 @@ import { useLocation, Link } from '@tanstack/react-router';
 import { motion } from 'framer-motion';
 import SiteShell from './SiteShell';
 import NetworkMap from './NetworkMap';
+import ProfileTerminal from './ProfileTerminal';
 import { useProjects } from '../hooks/useProjects';
 import { useSkills } from '../hooks/useSkills';
 import { useCertificates } from '../hooks/useCertificates';
@@ -105,15 +106,7 @@ export default function Home() {
               <a href="#work" className="fr-btn fr-btn--ghost">View work</a>
             </div>
           </motion.div>
-          <div className="fr-hero__panel">
-            <p className="fr-mono fr-hero__panel-label">Profile</p>
-            <dl className="fr-facts">
-              <div><dt className="fr-mono">Role</dt><dd>Senior AI SOC Analyst</dd></div>
-              <div><dt className="fr-mono">Focus</dt><dd>Incident response</dd></div>
-              <div><dt className="fr-mono">Also</dt><dd>AI security automation</dd></div>
-              <div><dt className="fr-mono">Experience</dt><dd>2+ years</dd></div>
-            </dl>
-          </div>
+          <ProfileTerminal />
         </div>
       </section>
 
