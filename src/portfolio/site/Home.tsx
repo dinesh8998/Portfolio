@@ -97,7 +97,7 @@ export default function Home() {
         <div className="wrap">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
             <p className="fr-mono fr-eyebrow"><i /> Available for engagements</p>
-            <h1 className="fr-hero__title">Dinesh Kumar <span>— Cybersecurity Analyst &amp; Consultant.</span></h1>
+            <h1 className="fr-hero__title">Dinesh Kumar <span>— Cybersecurity Engineer &amp; Consultant.</span></h1>
             <p className="fr-hero__desc">
               SOC analyst with 2+ years in incident response, threat detection and hunting across multi-client enterprise environments — now building AI-driven security automation.
             </p>

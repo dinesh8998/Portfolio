@@ -27,7 +27,7 @@ const Header = () => {
         <header id='home'>
             <div className="container header__container">
                 <div className="header__content">
-                    <p className="eyebrow">Cybersecurity Analyst &amp; Developer</p>
+                    <p className="eyebrow">Cybersecurity Engineer &amp; Developer</p>
                     <h1 className="header__title">
                         I secure systems<br />
                         <span className="gradient-text">and build the rest.</span>

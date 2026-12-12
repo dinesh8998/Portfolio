@@ -60,7 +60,7 @@ export default function SiteShell({ children }) {
 
       <footer className="fr-foot"><div className="wrap">
         <span>© 2026 Dinesh Kumar</span>
-        <span>Cybersecurity Analyst &amp; Consultant</span>
+        <span>Cybersecurity Engineer &amp; Consultant</span>
       </div></footer>
     </div>
   );
