@@ -252,7 +252,7 @@ export default function NetworkMap() {
   return (
     <section className="nm-section" aria-labelledby="network-title"><div className="wrap">
       <div className="nm-heading">
-        <div><p className="fr-mono nm-eyebrow">Security operations model</p><h2 id="network-title">Network defence in motion</h2></div>
+        <div><p className="fr-mono nm-eyebrow">Network, cloud, application &amp; AI security</p><h2 id="network-title">Network defence in motion</h2></div>
         <Button variant="ghost" size="icon" className="nm-control" aria-label={paused ? 'Play network animation' : 'Pause network animation'} title={paused ? 'Play network animation' : 'Pause network animation'} onClick={() => setPaused(value => !value)}>{paused ? <Play /> : <Pause />}</Button>
       </div>
       <div className="nm-map" data-paused={paused}><Topology compact={false} paused={paused} /><Topology compact paused={paused} /></div>
