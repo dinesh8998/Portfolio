@@ -20,7 +20,7 @@ import {
 import { Button } from '@/components/ui/button';
 
 type NodeTone = 'firewall' | 'scanner' | 'soc' | 'red-team' | 'protected' | 'core';
-type NodeSpec = { x: number; y: number; label: string; icon: LucideIcon; tone?: NodeTone };
+type NodeSpec = { x: number; y: number; label: string; detail?: string; icon: LucideIcon; tone?: NodeTone };
 type Geometry = {
   viewBox: string;
   block: { x: number; y: number };
@@ -41,7 +41,7 @@ const desktop: Geometry = {
   zoneLabels: [
     { x: 18, y: 26, text: 'EXTERNAL / RED TEAM' },
     { x: 205, y: 26, text: 'NETWORK PERIMETER' },
-    { x: 400, y: 26, text: 'DETECT & RESPOND' },
+    { x: 400, y: 26, text: 'SOC / DETECTION' },
     { x: 585, y: 26, text: 'CLOUD / APP / AI CONTROLS' },
     { x: 825, y: 26, text: 'PROTECTED ASSETS' },
   ],
@@ -50,9 +50,10 @@ const desktop: Geometry = {
     { x: 75, y: 270, label: 'Workstations', icon: Laptop },
     { x: 75, y: 420, label: 'Remote users', icon: Laptop },
     { x: 275, y: 270, label: 'Firewall', icon: ShieldCheck, tone: 'firewall' },
+    { x: 275, y: 105, label: 'Incident response', icon: ShieldCheck, tone: 'soc' },
     { x: 470, y: 105, label: 'Vulnerability scanner', icon: ScanSearch, tone: 'scanner' },
     { x: 470, y: 270, label: 'Core network', icon: NetworkIcon, tone: 'core' },
-    { x: 470, y: 435, label: 'SOC / SIEM', icon: Activity, tone: 'soc' },
+    { x: 470, y: 435, label: 'SOC / SIEM', detail: 'Alert triage', icon: Activity, tone: 'soc' },
     { x: 690, y: 105, label: 'Cloud posture', icon: CloudCog, tone: 'firewall' },
     { x: 690, y: 215, label: 'WAF / API gateway', icon: BrickWall, tone: 'firewall' },
     { x: 690, y: 435, label: 'AI guardrails', icon: ShieldAlert, tone: 'firewall' },
@@ -85,6 +86,7 @@ const desktop: Geometry = {
     'M663 117 H650 Q640 117 640 127 V437 Q640 447 630 447 H497',
     'M663 227 H650 Q640 227 640 237 V437 Q640 447 630 447 H497',
     'M663 447 H497',
+    'M443 435 H410 Q390 435 390 415 V125 Q390 105 370 105 H302',
   ],
 };
 
@@ -102,7 +104,8 @@ const mobile: Geometry = {
     { x: 355, y: 65, label: 'Vuln. scanner', icon: ScanSearch, tone: 'scanner' },
     { x: 65, y: 190, label: 'Workstations', icon: Laptop },
     { x: 65, y: 320, label: 'Remote users', icon: Laptop },
-    { x: 65, y: 515, label: 'SOC / SIEM', icon: Activity, tone: 'soc' },
+    { x: 65, y: 515, label: 'SOC / SIEM', detail: 'Alert triage', icon: Activity, tone: 'soc' },
+    { x: 210, y: 65, label: 'Incident response', icon: ShieldCheck, tone: 'soc' },
     { x: 210, y: 190, label: 'Firewall / WAF', icon: ShieldCheck, tone: 'firewall' },
     { x: 210, y: 320, label: 'Core network', icon: NetworkIcon, tone: 'core' },
     { x: 210, y: 450, label: 'Cloud posture', icon: CloudCog, tone: 'firewall' },
@@ -134,6 +137,7 @@ const mobile: Geometry = {
     'M210 163 V140 Q210 130 200 130 H28 Q18 130 18 140 V505 Q18 515 28 515 H38',
     'M183 462 H140 Q120 462 120 482 V495 Q120 515 100 515 H92',
     'M183 592 H140 Q120 592 120 572 V535 Q120 515 100 515 H92',
+    'M65 488 V475 Q65 465 75 465 H95 Q105 465 105 455 V115 Q105 105 115 105 H190 Q210 105 210 95 V92',
   ],
 };
 
@@ -156,6 +160,7 @@ function Node({ node }: { node: NodeSpec }) {
       <rect x="-27" y="-27" width="54" height="54" rx="6" />
       <Icon x="-12" y="-12" width="24" height="24" aria-hidden="true" />
       <text y="45" textAnchor="middle">{node.label}</text>
+      {node.detail && <text y="60" textAnchor="middle">{node.detail}</text>}
     </g>
   );
 }
@@ -206,7 +211,7 @@ function Topology({ compact, paused }: { compact: boolean; paused: boolean }) {
       className={`nm-topology ${compact ? 'nm-mobile' : 'nm-desktop'}`}
       viewBox={geometry.viewBox}
       role="img"
-      aria-label="Animated security model showing red-team probes and normal traffic crossing a firewall, traffic passing cloud posture, web application firewall and AI guardrail controls to reach cloud, application, database and AI assets, vulnerability scans across those assets, and telemetry flowing to a SOC and SIEM"
+      aria-label="Animated security model showing red-team probes and normal traffic crossing a firewall, traffic passing cloud posture, web application firewall and AI guardrail controls to reach cloud, application, database and AI assets, vulnerability scans across those assets, and telemetry flowing to SOC / SIEM for alert triage and incident response"
     >
       <g className="nm-zones" fill="none" aria-hidden="true">
         {geometry.zoneLines.map(path => <path key={path} d={path} />)}
@@ -274,7 +279,7 @@ export default function NetworkMap() {
   return (
     <section className="nm-section" aria-labelledby="network-title"><div className="wrap">
       <div className="nm-heading">
-        <div><p className="fr-mono nm-eyebrow">Network, cloud, application &amp; AI security</p><h2 id="network-title">Network defence in motion</h2></div>
+        <div><p className="fr-mono nm-eyebrow">SOC, network, cloud, application &amp; AI security</p><h2 id="network-title">Network defence in motion</h2></div>
         <Button variant="ghost" size="icon" className="nm-control" aria-label={paused ? 'Play network animation' : 'Pause network animation'} title={paused ? 'Play network animation' : 'Pause network animation'} onClick={() => setPaused(value => !value)}>{paused ? <Play /> : <Pause />}</Button>
       </div>
       <div className="nm-map" data-paused={paused}><Topology compact={false} paused={paused} /><Topology compact paused={paused} /></div>
@@ -282,7 +287,7 @@ export default function NetworkMap() {
         <span><i />Normal traffic</span>
         <span className="nm-legend-threat"><i />Red-team probes</span>
         <span className="nm-legend-scan"><i />Vulnerability scans</span>
-        <span className="nm-legend-signal"><i />Detection telemetry</span>
+        <span className="nm-legend-signal"><i />SOC detection &amp; response</span>
       </div>
     </div></section>
   );
