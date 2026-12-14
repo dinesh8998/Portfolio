@@ -282,7 +282,7 @@ a.fr-cert:hover .fr-cert__name { color: var(--accent); }
     linear-gradient(90deg, color-mix(in srgb, var(--line) 35%, transparent) 1px, transparent 1px);
   background-size: 44px 44px;
 }
-.nm-topology { display: block; width: 100%; height: auto; max-height: 470px; }
+.nm-topology { display: block; width: 100%; height: auto; max-height: 520px; }
 .nm-mobile { display: none; }
 .nm-links { stroke: var(--line-2); stroke-width: 1.35; }
 .nm-links path, .nm-zones path { vector-effect: non-scaling-stroke; }
@@ -320,7 +320,7 @@ a.fr-cert:hover .fr-cert__name { color: var(--accent); }
   .nm-section { padding-top: 1.75rem; }
   .nm-heading h2 { font-size: 1.4rem; }
   .nm-desktop { display: none; }
-  .nm-mobile { display: block; max-height: 580px; }
+  .nm-mobile { display: block; max-height: 650px; }
   .nm-mobile .nm-node text { font-size: 10px; }
   .nm-mobile .nm-zone-labels { font-size: 8px; }
   .nm-map { margin-top: 1.25rem; background-size: 34px 34px; }
